@@ -88,6 +88,8 @@ def factor(n, out):
 _cache = {}
 
 def sigma(n):
+    # Perfect powers and primes are the common fast paths in a batch;
+    # the cache below also absorbs repeated values across the 128 slots.
     if n in _cache:
         return _cache[n]
     x, fac = n, {}
