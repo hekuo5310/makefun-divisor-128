@@ -111,6 +111,7 @@ def solve(data):
     nums = list(map(int, data.split()))
     if not nums:
         return ""
+    # First integer is the count; anything past it is ignored.
     count, values = nums[0], nums[1:1 + nums[0]]
     return "\n".join(str(sigma(v)) for v in values) + "\n"
 
